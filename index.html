@@ -9,7 +9,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="{{ site.undertitel }} till {{ site.title }}">
   <meta property="og:title" content="{{ site.undertitel }} · {{ site.title }}">
-  <meta property="og:description" content="{{ site.motto }}">
+  <meta property="og:description" content="Snapsvisorna till {{ site.title }}">
   <meta property="og:image" content="{{ '/assets/img/delning.png' | absolute_url }}">
   <meta property="og:url" content="{{ '/' | absolute_url }}">
   <meta name="theme-color" content="#f4ecda">
@@ -43,7 +43,6 @@
         {{ site.datum }}{% if site.datum != "" and site.plats != "" %} · {% endif %}{{ site.plats }}
       </p>
       {%- endif %}
-      <p class="omslag-motto">&bdquo;{{ site.motto }}&ldquo;</p>
       <button class="omslag-dela" type="button" data-dela-oppna>Dela med bordsgrannen</button>
     </div>
   </header>
@@ -112,7 +111,6 @@
     <div class="krage krage-upp" aria-hidden="true"></div>
     <img class="skal-bild" src="{{ '/assets/img/kermit-skal.png' | relative_url }}" alt="Kermit som dricker ur en burk" width="248" height="222" loading="lazy">
     <p class="skal">Skål!</p>
-    <p class="slut-motto">{{ site.motto }}</p>
   </footer>
 
   <nav class="verktyg" aria-label="Snabbval">

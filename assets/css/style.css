@@ -222,14 +222,6 @@ h1 {
   letter-spacing: 0.06em;
 }
 
-.omslag-motto {
-  margin: 1.4rem auto 0;
-  max-width: 18rem;
-  font-family: var(--rubrik);
-  font-style: italic;
-  font-size: 1.05rem;
-  color: var(--black-svag);
-}
 
 /* ---------- Kermits krage som avdelare ---------- */
 
@@ -435,14 +427,6 @@ h2::after {
   font-size: 3.5rem;
   line-height: 1;
   color: var(--rod);
-}
-.slut-motto {
-  margin: 0.75rem 0 0;
-  font-family: var(--rubrik);
-  font-size: 0.85rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--black-svag);
 }
 
 /* ---------- Verktygsraden längst ner ---------- */
