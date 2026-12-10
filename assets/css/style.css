@@ -1,0 +1,638 @@
+/* Pepps Julbord – snapsboken
+   Tänkt som ett tryckt julbordshäfte: krämigt papper, två tryckfärger
+   (julröd och mörkt granngrönt) och lite guld från loggan. */
+
+@font-face {
+  font-family: "Fell";
+  src: url("../fonts/im-fell-english-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fell";
+  src: url("../fonts/im-fell-english-latin-400-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya";
+  src: url("../fonts/alegreya-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya";
+  src: url("../fonts/alegreya-latin-400-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya";
+  src: url("../fonts/alegreya-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --papper: #f4ecda;
+  --papper-mork: #e9dec4;
+  --black: #1d3a26;      /* granngrönt, all brödtext */
+  --black-svag: #4c6352;
+  --rod: #900603;        /* samma röda som loggan */
+  --guld: #a8851f;       /* mörkare guld som syns på papperet */
+  --guld-ljus: #d4af37;  /* loggans guld */
+  --groda: #8fa83e;
+  --brus-opacitet: 0.5;
+
+  --rubrik: "Fell", "Iowan Old Style", Georgia, serif;
+  --text: "Alegreya", Georgia, "Times New Roman", serif;
+  --matt: 34rem;
+  --siffror: "Alegreya", Georgia, serif; /* Fell saknar raka siffror: 1 ser ut som I */
+  color-scheme: light;
+}
+
+/* "Släck lampan": mörkt läge för levande ljus */
+:root[data-tema="mork"] {
+  --papper: #13231a;
+  --papper-mork: #0d1912;
+  --black: #efe5cc;
+  --black-svag: #b5ad94;
+  --rod: #e4675c;
+  --guld: #d4af37;
+  --guld-ljus: #d4af37;
+  --brus-opacitet: 0.25;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="ljus"]) {
+    --papper: #13231a;
+    --papper-mork: #0d1912;
+    --black: #efe5cc;
+    --black-svag: #b5ad94;
+    --rod: #e4675c;
+    --guld: #d4af37;
+    --guld-ljus: #d4af37;
+    --brus-opacitet: 0.25;
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background-color: var(--papper);
+  color: var(--black);
+  font-family: var(--text);
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  padding-bottom: 5.5rem; /* plats för verktygsraden */
+}
+
+/* Papperskorn, ritat med SVG-brus så att ytan inte blir helt slät */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: var(--brus-opacitet);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .15 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img { max-width: 100%; height: auto; }
+
+a { color: inherit; }
+
+.sr,
+.sr-knapp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px dashed var(--rod);
+  outline-offset: 3px;
+}
+
+/* ---------- Lampknappen ---------- */
+
+.lampa {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 2;
+  font: italic 0.95rem/1 var(--rubrik);
+  color: var(--black-svag);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  padding: 0.2rem 0;
+  cursor: pointer;
+}
+.lampa:hover { color: var(--rod); }
+
+/* ---------- Omslag ---------- */
+
+.omslag {
+  padding: 3rem 1rem 0;
+}
+
+.omslag-ram {
+  max-width: var(--matt);
+  margin: 0 auto;
+  padding: 2.75rem 1.25rem 2.25rem;
+  text-align: center;
+  /* dubbel linje som på ett menykort */
+  border: 3px double var(--rod);
+  outline: 1px solid var(--rod);
+  outline-offset: 5px;
+}
+
+.omslag-over {
+  margin: 0 0 1.5rem;
+  font-family: var(--rubrik);
+  font-size: 1rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--rod);
+}
+
+.logga {
+  display: block;
+  width: min(64vw, 15rem);
+  margin: 0 auto 1.25rem;
+  transform: rotate(-4deg);
+  filter: drop-shadow(1px 2px 0 rgba(0, 0, 0, 0.12));
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--rubrik);
+  font-weight: 400;
+  line-height: 0.95;
+  color: var(--black);
+}
+
+.h1-rad {
+  display: block;
+  font-size: clamp(3.4rem, 17vw, 5.25rem);
+  /* lite feltryck: röd färg som hamnat en aning snett */
+  text-shadow: 2px 1px 0 color-mix(in srgb, var(--rod) 55%, transparent);
+}
+.h1-liten {
+  font-style: italic;
+  font-size: clamp(2.4rem, 11vw, 3.4rem);
+  margin-top: 0.1em;
+}
+.h1-ar {
+  display: inline-block;
+  margin-top: 0.9rem;
+  padding: 0.15rem 0.8rem 0.05rem;
+  font-family: var(--siffror);
+  font-variant-numeric: lining-nums;
+  font-size: 1.3rem;
+  letter-spacing: 0.25em;
+  color: var(--papper);
+  background: var(--rod);
+}
+
+.omslag-info {
+  margin: 1.1rem 0 0;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+}
+
+.omslag-motto {
+  margin: 1.4rem auto 0;
+  max-width: 18rem;
+  font-family: var(--rubrik);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--black-svag);
+}
+
+/* ---------- Kermits krage som avdelare ---------- */
+
+.krage {
+  height: 30px;
+  margin: 2.5rem 0 0;
+  background-color: var(--rod);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 30'%3E%3Cpath d='M0 0H140V5L131 27 122 7 111 20 99 4 88 30 76 6 64 22 54 5 42 26 31 6 20 19 10 4 0 15Z'/%3E%3C/svg%3E") repeat-x left top / 140px 30px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 30'%3E%3Cpath d='M0 0H140V5L131 27 122 7 111 20 99 4 88 30 76 6 64 22 54 5 42 26 31 6 20 19 10 4 0 15Z'/%3E%3C/svg%3E") repeat-x left top / 140px 30px;
+}
+.krage-upp {
+  transform: scaleY(-1);
+  margin: 0 0 2.5rem;
+}
+
+/* ---------- Innehåll ---------- */
+
+main {
+  max-width: var(--matt);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.innehall {
+  padding: 2.5rem 0 1rem;
+}
+
+h2 {
+  margin: 0 0 1.25rem;
+  font-family: var(--rubrik);
+  font-weight: 400;
+  font-size: 2.1rem;
+  text-align: center;
+  color: var(--rod);
+}
+h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 1px;
+  margin: 0.6rem auto 0;
+  background: var(--guld);
+}
+
+.innehall ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.innehall li + li { margin-top: 0.15rem; }
+
+.innehall a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.35rem 0;
+  text-decoration: none;
+}
+.ih-titel { flex: 0 1 auto; }
+.ih-prickar {
+  flex: 1 1 1.5rem;
+  min-width: 1.5rem;
+  border-bottom: 2px dotted var(--black-svag);
+  opacity: 0.55;
+  transform: translateY(-0.3em);
+}
+.ih-nr {
+  flex: none;
+  min-width: 1.6em;
+  text-align: right;
+  font-family: var(--siffror);
+  font-variant-numeric: lining-nums;
+  font-size: 1.25rem;
+  color: var(--rod);
+}
+.innehall a:hover .ih-titel,
+.innehall a:focus-visible .ih-titel {
+  text-decoration: underline;
+  text-decoration-color: var(--rod);
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Visorna ---------- */
+
+.visor {
+  padding-top: 1.5rem;
+}
+
+.visa {
+  padding: 2.25rem 0 0.75rem;
+}
+
+.visa-huvud {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.9rem;
+  align-items: end;
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--black) 25%, transparent);
+}
+
+.visa-nr {
+  grid-row: span 2;
+  font-family: var(--siffror);
+  font-variant-numeric: lining-nums;
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 0.8;
+  color: var(--rod);
+  transform-origin: 50% 70%;
+}
+
+.visa h3 {
+  margin: 0;
+  font-family: var(--rubrik);
+  font-weight: 400;
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+.melodi {
+  margin: 0.25rem 0 0;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--black-svag);
+}
+
+.visa-text p {
+  margin: 0 0 1.1em;
+  white-space: pre-line; /* radbrytningarna i visan behålls */
+}
+.visa-text p:last-child { margin-bottom: 0; }
+.visa-text em { color: var(--black-svag); }        /* scenanvisningar, t.ex. (Helan tages) */
+.visa-text .roll {                                  /* vem som sjunger: Flickor/Pojkar */
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  color: var(--rod);
+}
+.visa-text .ropa {                                  /* det som ska ropas */
+  font-family: var(--rubrik);
+  font-weight: 400;
+  font-size: 2.4em;
+  line-height: 1;
+  color: var(--rod);
+}
+
+.notis {
+  margin: 1rem 0 0;
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--guld);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--black-svag);
+}
+
+.fleuron {
+  margin: 1.75rem 0 0;
+  text-align: center;
+  font-size: 1.4rem;
+  color: var(--guld);
+}
+
+/* När man hoppar till en visa (innehåll, nummer eller Kermit väljer) */
+.visa:target .visa-nr,
+.visa.vald .visa-nr {
+  animation: stampel 0.6s ease-out;
+}
+@keyframes stampel {
+  0% { transform: scale(1.6) rotate(-12deg); opacity: 0.2; }
+  60% { transform: scale(0.92) rotate(3deg); opacity: 1; }
+  100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visa:target .visa-nr,
+  .visa.vald .visa-nr { animation: none; }
+}
+
+/* ---------- Slutet ---------- */
+
+.slut {
+  margin-top: 4rem;
+  padding-bottom: 2rem;
+  text-align: center;
+}
+.skal-bild {
+  width: min(55vw, 12rem);
+  transform: rotate(3deg);
+}
+.skal {
+  margin: 0.5rem 0 0;
+  font-family: var(--rubrik);
+  font-style: italic;
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--rod);
+}
+.slut-motto {
+  margin: 0.75rem 0 0;
+  font-family: var(--rubrik);
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--black-svag);
+}
+
+/* ---------- Verktygsraden längst ner ---------- */
+
+.verktyg {
+  position: fixed;
+  left: 50%;
+  bottom: max(0.5rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: stretch;
+  width: min(calc(100% - 1rem), 28rem);
+  background: var(--papper);
+  border: 1.5px solid var(--black);
+  box-shadow: 3px 3px 0 var(--rod);
+  font-family: var(--rubrik);
+}
+
+
+.verktyg-knapp {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 3.1rem;
+  padding: 0.3rem 0.55rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--black);
+  background: none;
+  border: 0;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.verktyg-knapp:hover { color: var(--rod); }
+.verktyg-knapp:active { background: var(--papper-mork); }
+.verktyg > * + * {
+  border-left: 1.5px solid var(--black);
+}
+.verktyg-dela {
+  flex: 0 0 auto;
+  color: var(--papper);
+  background: var(--rod);
+}
+.verktyg-dela:hover { color: var(--papper); }
+.verktyg-dela:active { background: var(--rod); opacity: 0.85; }
+.verktyg-kermit img { width: 1.35rem; height: auto; }
+
+.hoppa {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0 0.5rem;
+}
+.hoppa label {
+  font-style: italic;
+  font-size: 1.05rem;
+}
+.hoppa input {
+  width: 2.2rem;
+  padding: 0.25rem 0.1rem;
+  font: inherit;
+  font-family: var(--siffror);
+  font-variant-numeric: lining-nums;
+  font-size: 1.1rem;
+  text-align: center;
+  color: var(--rod);
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px dotted var(--black-svag);
+  border-radius: 0;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.hoppa input::-webkit-outer-spin-button,
+.hoppa input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.hoppa input::placeholder { color: var(--black-svag); opacity: 0.6; }
+.hoppa.fel input { animation: skaka 0.35s; border-bottom-color: var(--rod); }
+@keyframes skaka {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* ---------- Dela ---------- */
+
+.omslag-dela {
+  margin-top: 1.6rem;
+  padding: 0.65rem 1.1rem;
+  font: 1.05rem/1.2 var(--rubrik);
+  color: var(--rod);
+  background: none;
+  border: 1.5px solid var(--rod);
+  box-shadow: 2px 2px 0 var(--rod);
+  cursor: pointer;
+}
+.omslag-dela:active { transform: translate(2px, 2px); box-shadow: none; }
+
+.dela {
+  width: min(calc(100% - 2rem), 22rem);
+  max-height: calc(100% - 2rem);
+  padding: 0;
+  color: var(--black);
+  background: var(--papper);
+  border: 1.5px solid var(--black);
+  box-shadow: 4px 4px 0 var(--rod);
+}
+.dela::backdrop {
+  background: rgba(10, 20, 14, 0.55);
+}
+.dela-kort {
+  padding: 1.5rem 1.25rem 1.25rem;
+  text-align: center;
+}
+.dela h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.75rem;
+}
+.dela-hjalp {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  color: var(--black-svag);
+}
+.dela-qr {
+  display: block;
+  width: min(64vw, 15rem);
+  margin: 0 auto;
+  padding: 0.5rem;
+  background: #fff; /* alltid vit, så att koden går att scanna även i mörkt läge */
+  border: 1px solid var(--black);
+  image-rendering: pixelated;
+}
+.dela-url {
+  margin: 0.6rem 0 1.1rem;
+  font-size: 0.95rem;
+  color: var(--black-svag);
+  word-break: break-all;
+}
+.dela-knappar {
+  display: grid;
+  gap: 0.6rem;
+}
+.knapp {
+  min-height: 3rem;
+  padding: 0.5rem 1rem;
+  font: 1.1rem/1.2 var(--rubrik);
+  color: var(--black);
+  background: var(--papper);
+  border: 1.5px solid var(--black);
+  cursor: pointer;
+}
+.knapp[hidden] { display: none; }
+.knapp-rod {
+  color: #fff;
+  background: var(--rod);
+  border-color: var(--rod);
+}
+:root[data-tema="mork"] .knapp-rod { color: #13231a; }
+.dela-stang {
+  margin-top: 0.9rem;
+  padding: 0.4rem 0.8rem;
+  font: italic 1rem var(--rubrik);
+  color: var(--black-svag);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- Utskrift (A5) ---------- */
+
+@page {
+  size: A5;
+  margin: 14mm 12mm;
+}
+@media print {
+  :root {
+    --papper: #fff;
+    --black: #000;
+    --black-svag: #444;
+  }
+  body { font-size: 11pt; padding: 0; }
+  body::before,
+  .lampa,
+  .verktyg,
+  .omslag-dela,
+  .dela,
+  .krage { display: none; }
+  .omslag { min-height: 0; break-after: page; }
+  .omslag-ram { border: 0; outline: 0; }
+  .innehall { break-after: page; }
+  .visa { break-inside: avoid; padding-top: 1rem; }
+  .fleuron { margin-top: 0.5rem; }
+  .slut { break-before: page; }
+  a { text-decoration: none; }
+}

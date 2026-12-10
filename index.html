@@ -1,0 +1,133 @@
+---
+---
+{%- assign visor = site.visor | sort: "nummer" -%}
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="{{ site.undertitel }} till {{ site.title }}">
+  <meta property="og:title" content="{{ site.undertitel }} · {{ site.title }}">
+  <meta property="og:description" content="{{ site.motto }}">
+  <meta property="og:image" content="{{ '/assets/img/delning.png' | absolute_url }}">
+  <meta property="og:url" content="{{ '/' | absolute_url }}">
+  <meta name="theme-color" content="#f4ecda">
+  <title>{{ site.undertitel }} · {{ site.title }}</title>
+  <link rel="icon" href="{{ '/assets/img/kermit.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/fonts/im-fell-english-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/alegreya-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <script>
+    (function () {
+      var t = localStorage.getItem("tema");
+      if (t) document.documentElement.dataset.tema = t;
+    })();
+  </script>
+</head>
+<body>
+
+  <button class="lampa" type="button" data-lampa aria-pressed="false">Släck lampan</button>
+
+  <header class="omslag" id="top">
+    <div class="omslag-ram">
+      <p class="omslag-over">{{ site.undertitel }}</p>
+      <img class="logga" src="{{ '/assets/img/pepps.svg' | relative_url }}" alt="Pepps logga: Kermit i röd medaljong" width="260" height="260">
+      <h1>
+        <span class="h1-rad">Pepps</span>
+        <span class="h1-rad h1-liten">Julbord</span>
+        <span class="h1-ar">2026</span>
+      </h1>
+      {%- if site.datum != "" or site.plats != "" %}
+      <p class="omslag-info">
+        {{ site.datum }}{% if site.datum != "" and site.plats != "" %} · {% endif %}{{ site.plats }}
+      </p>
+      {%- endif %}
+      <p class="omslag-motto">&bdquo;{{ site.motto }}&ldquo;</p>
+      <button class="omslag-dela" type="button" data-dela-oppna>Dela med bordsgrannen</button>
+    </div>
+  </header>
+
+  <div class="krage" aria-hidden="true"></div>
+
+  <main>
+    <nav class="innehall" id="innehall" aria-labelledby="innehall-rubrik">
+      <h2 id="innehall-rubrik">Innehåll</h2>
+      <ol>
+        {%- for visa in visor %}
+        <li>
+          <a href="#visa-{{ visa.nummer }}">
+            <span class="ih-titel">{{ visa.titel }}</span>
+            <span class="ih-prickar" aria-hidden="true"></span>
+            <span class="ih-nr">{{ visa.nummer }}</span>
+          </a>
+        </li>
+        {%- endfor %}
+      </ol>
+    </nav>
+
+    <div class="visor">
+      {%- for visa in visor %}
+      <article class="visa" id="visa-{{ visa.nummer }}">
+        <header class="visa-huvud">
+          <span class="visa-nr" aria-hidden="true">{{ visa.nummer }}</span>
+          <h3><span class="sr">Nr {{ visa.nummer }}: </span>{{ visa.titel }}</h3>
+          {%- assign mel = visa.melodi | downcase %}
+          {%- assign tit = visa.titel | downcase %}
+          {%- if visa.melodi and mel != tit %}
+          <p class="melodi">Mel: {{ visa.melodi }}</p>
+          {%- endif %}
+        </header>
+        <div class="visa-text">
+          {{ visa.content | markdownify }}
+        </div>
+        {%- if visa.notis %}
+        <p class="notis">{{ visa.notis }}</p>
+        {%- endif %}
+      </article>
+      {%- unless forloop.last %}
+      <p class="fleuron" aria-hidden="true">❦</p>
+      {%- endunless %}
+      {%- endfor %}
+    </div>
+  </main>
+
+  <footer class="slut">
+    <div class="krage krage-upp" aria-hidden="true"></div>
+    <img class="skal-bild" src="{{ '/assets/img/kermit-skal.png' | relative_url }}" alt="Kermit som dricker ur en burk" width="248" height="222" loading="lazy">
+    <p class="skal">Skål!</p>
+    <p class="slut-motto">{{ site.motto }}</p>
+  </footer>
+
+  <nav class="verktyg" aria-label="Snabbval">
+    <a class="verktyg-knapp" href="#innehall">Innehåll</a>
+    <form class="hoppa" data-hoppa>
+      <label for="nr">Nr</label>
+      <input id="nr" name="nr" type="number" inputmode="numeric" min="1" max="{{ visor.size }}" placeholder="#" autocomplete="off">
+      <button type="submit" class="sr-knapp">Gå</button>
+    </form>
+    <button class="verktyg-knapp verktyg-kermit" type="button" data-kermit>
+      <img src="{{ '/assets/img/kermit.svg' | relative_url }}" alt="" width="22" height="28">
+      Kermit väljer
+    </button>
+    <button class="verktyg-knapp verktyg-dela" type="button" data-dela-oppna>Dela</button>
+  </nav>
+
+  <dialog class="dela" data-dela aria-labelledby="dela-rubrik">
+    <form method="dialog" class="dela-kort">
+      <h2 id="dela-rubrik">Dela med bordsgrannen</h2>
+      <p class="dela-hjalp">Låt grannen scanna koden med kameran.</p>
+      <img class="dela-qr" src="{{ '/assets/img/qr.svg' | relative_url }}" alt="QR-kod till snapsboken" width="240" height="240">
+      <p class="dela-url">{{ site.url | remove: "https://" }}{{ site.baseurl }}</p>
+      <div class="dela-knappar">
+        <button type="button" class="knapp knapp-rod" data-dela-skicka hidden>Skicka länken</button>
+        <button type="button" class="knapp" data-dela-kopiera>Kopiera länken</button>
+      </div>
+      <button class="dela-stang" value="stang">Stäng</button>
+    </form>
+  </dialog>
+
+  <script>window.SNAPSBOK = { url: "{{ '/' | absolute_url }}", titel: "{{ site.undertitel }} · {{ site.title }}" };</script>
+  <script src="{{ '/assets/js/app.js' | relative_url }}" defer></script>
+</body>
+</html>
