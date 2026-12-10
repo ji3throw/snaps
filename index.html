@@ -51,6 +51,22 @@
   <div class="krage" aria-hidden="true"></div>
 
   <main>
+    {%- comment -%} Skydd: Feta fransyskor ska alltid vara nr 4, och inga nummer får krocka {%- endcomment -%}
+    {%- assign varningar = "" -%}
+    {%- assign feta = site.visor | where: "titel", "Feta fransyskor" | first -%}
+    {%- if feta and feta.nummer != 4 -%}
+      {%- assign varningar = varningar | append: "Feta fransyskor ska vara nummer 4 men är nummer " | append: feta.nummer | append: ". " -%}
+    {%- endif -%}
+    {%- assign forra = nil -%}
+    {%- for visa in visor -%}
+      {%- if visa.nummer == forra -%}
+        {%- assign varningar = varningar | append: "Två visor har nummer " | append: visa.nummer | append: ". " -%}
+      {%- endif -%}
+      {%- assign forra = visa.nummer -%}
+    {%- endfor %}
+    {%- if varningar != "" %}
+    <p class="varning" role="alert">{{ varningar }}</p>
+    {%- endif %}
     <nav class="innehall" id="innehall" aria-labelledby="innehall-rubrik">
       <h2 id="innehall-rubrik">Innehåll</h2>
       <ol>

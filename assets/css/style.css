@@ -245,6 +245,15 @@ h1 {
   margin: 0 0 2.5rem;
 }
 
+/* Syns bara om numreringen blivit fel */
+.varning {
+  margin: 2rem 0 0;
+  padding: 0.75rem 1rem;
+  color: #fff;
+  background: var(--rod);
+  font-weight: 700;
+}
+
 /* ---------- Innehåll ---------- */
 
 main {

@@ -1,5 +1,5 @@
 ---
-nummer: 3
+nummer: 6
 titel: Hej tomtegubbar
 melodi: Hej tomtegubbar
 ---

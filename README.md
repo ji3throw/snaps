@@ -21,6 +21,7 @@ Tom rad = ny vers.
 ```
 
 - `nummer` bestämmer ordningen och numret i innehållsförteckningen.
+- **Feta fransyskor är alltid nummer 4.** Flytta inte på den. Om den hamnar på ett annat nummer, eller om två visor får samma nummer, visas en röd varning på sidan.
 - Radbrytningar behålls som de står i filen.
 - `*(Helan tages)*` blir en kursiv scenanvisning.
 - `<span class="roll">Flickor:</span>` markerar vem som sjunger.

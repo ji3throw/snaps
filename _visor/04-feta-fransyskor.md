@@ -1,5 +1,5 @@
 ---
-nummer: 5
+nummer: 4  # Feta fransyskor ska ALLTID vara nummer 4. Ändra inte.
 titel: Feta fransyskor
 melodi: Tomtarnas julmarsch
 ---
