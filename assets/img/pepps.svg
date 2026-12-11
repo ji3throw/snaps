@@ -109,7 +109,19 @@
                 <text x="1289.19px" y="2835.33px" style="font-family:'ComicSansMS', 'Comic Sans MS', 'PeppsComic', cursive;font-size:166.667px;fill:rgb(212,175,55);">PEPPS</text>
             </g>
         </g>
-        <g id="cropped.svg" transform="matrix(0.369562,0,0,0.369562,1753.94,2430.31)">
+        <g transform="translate(1281.5 2007.87)">
+    <g id="Tomtehatt" transform="translate(0 10)" style="stroke:#1a0b08;stroke-width:5;stroke-linejoin:round;stroke-linecap:round;">
+        <!-- själva hatten, böjer sig åt höger -->
+        <path d="M378,252 C392,206 430,168 486,152 C540,138 590,150 616,182 C630,198 636,214 634,226 C618,214 600,204 582,204 C572,214 574,232 586,250 Z" style="fill:#d9261c;"/>
+        <!-- skuggveck -->
+        <path d="M582,204 C566,196 548,196 532,206 C548,212 566,226 586,250 C574,232 572,214 582,204 Z" style="fill:#9e1510;stroke:none;"/>
+        <!-- pälskant -->
+        <path d="M362,262 C360,244 372,236 388,238 C400,226 418,230 426,236 C440,226 458,228 466,236 C480,226 500,228 508,236 C522,226 542,228 550,236 C564,226 584,230 590,240 C606,236 616,248 610,262 C614,276 600,286 588,280 C578,290 560,290 550,282 C538,292 518,292 508,284 C496,292 476,292 466,284 C454,292 434,292 424,284 C412,292 392,290 384,280 C370,286 356,276 362,262 Z" style="fill:#fbf6ea;"/>
+        <!-- tofs -->
+        <circle cx="636" cy="234" r="24" style="fill:#fbf6ea;"/>
+        <path d="M624,224 C628,218 638,216 644,220" style="fill:none;stroke:#d8cfbb;stroke-width:4;"/>
+    </g>
+</g><g id="cropped.svg" transform="matrix(0.3,0,0,0.3,1753.94,2479.52)">
             <g transform="matrix(1,0,0,1,-555,-714.5)">
                 <clipPath id="_clip1">
                     <rect x="0" y="0" width="1110" height="1429"/>
